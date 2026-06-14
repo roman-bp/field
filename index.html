@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+
+    name="viewport"
+
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+
+  />
+
+  <title>Фігурки для Zoom — ізометрія</title>
+
+  <meta name="theme-color" content="#121826" />
+
+  <link rel="manifest" href="manifest.json" />
+
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <meta name="apple-mobile-web-app-title" content="Фігурки" />
+
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+
+<body>
+
+  <div class="app">
+
+    <aside class="sidebar">
+
+      <h1>Фігурки</h1>
+
+      <p class="muted">Ізометричне поле без шахів і без клітинок</p>
+
+      <div class="toolbar">
+
+        <button id="addFigureBtn" type="button">
+
+          <span>+ Додати фігурку</span>
+
+          <span id="activeColorDot" class="active-color-dot" aria-hidden="true"></span>
+
+        </button>
+
+        <button id="duplicateFigureBtn" type="button">Дублювати вибрану</button>
+
+        <button id="deleteFigureBtn" type="button">Видалити вибрану</button>
+
+        <button id="resetBtn" type="button">Скинути сцену</button>
+
+      </div>
+
+      <div class="block">
+
+        <div class="block-title">Колір фігурки</div>
+
+        <div class="palette">
+
+          <button class="color-btn active" data-color="#e74c3c" style="background:#e74c3c;"></button>
+
+          <button class="color-btn" data-color="#3498db" style="background:#3498db;"></button>
+
+          <button class="color-btn" data-color="#2ecc71" style="background:#2ecc71;"></button>
+
+          <button class="color-btn" data-color="#f1c40f" style="background:#f1c40f;"></button>
+
+          <button class="color-btn" data-color="#9b59b6" style="background:#9b59b6;"></button>
+
+          <button class="color-btn" data-color="#ff8c42" style="background:#ff8c42;"></button>
+
+          <button class="color-btn" data-color="#ffffff" style="background:#ffffff;"></button>
+
+          <button class="color-btn" data-color="#111111" style="background:#111111;"></button>
+
+        </div>
+
+      </div>
+
+      <div class="block">
+
+        <div class="block-title">Поворот фігури</div>
+
+        <div class="toolbar compact">
+
+          <button id="rotateLeftBtn" type="button">↺ Ліворуч</button>
+
+          <button id="rotateRightBtn" type="button">↻ Праворуч</button>
+
+        </div>
+
+      </div>
+
+      <div class="block">
+
+        <div class="block-title">Підпис</div>
+
+        <div class="toolbar compact">
+
+          <button id="renameFigureBtn" type="button">Назва</button>
+
+          <button id="clearFigureLabelBtn" type="button">Очистити назву</button>
+
+        </div>
+
+      </div>
+
+      <div class="block">
+
+        <div class="block-title">М</div>
+
+        <div class="toolbar compact">
+
+          <button id="dirTop" type="button">↑</button>
+
+          <button id="dirRight" type="button">→</button>
+
+          <button id="dirBottom" type="button">↓</button>
+
+          <button id="dirLeft" type="button">←</button>
+
+        </div>
+
+      </div>
+
+      <div class="block">
+
+        <div class="block-title">Сцена</div>
+
+        <div class="toolbar compact">
+
+          <button id="saveSceneBtn" type="button">Зберегти сцену</button>
+
+          <button id="loadSceneBtn" type="button">Завантажити сцену</button>
+
+          <button id="exportSceneBtn" type="button">Експорт JSON</button>
+
+          <button id="importSceneBtn" type="button">Імпорт JSON</button>
+
+        </div>
+
+      </div>
+
+      <div class="block">
+
+        <div class="block-title">Вид</div>
+
+        <div class="toolbar compact">
+
+          <button id="zoomInBtn" type="button">Збільшити</button>
+
+          <button id="zoomOutBtn" type="button">Зменшити</button>
+
+          <button id="centerViewBtn" type="button">По центру</button>
+
+        </div>
+
+      </div>
+
+      <div class="status-card">
+
+        <div class="status-row">
+
+          <span>Фігурок:</span>
+
+          <strong id="figureCount">0</strong>
+
+        </div>
+
+        <div class="status-row">
+
+          <span>Вибрана:</span>
+
+          <strong id="selectedFigureLabel">нема</strong>
+
+        </div>
+
+        <div class="status-row">
+
+          <span>Назва:</span>
+
+          <strong id="selectedNameLabel">—</strong>
+
+        </div>
+
+        <div class="status-row">
+
+          <span>Кут:</span>
+
+          <strong id="selectedAngleLabel">0°</strong>
+
+        </div>
+
+        <div class="status-row">
+
+          <span>Масштаб:</span>
+
+          <strong id="zoomLabel">100%</strong>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+    <main class="stage-wrap">
+
+      <div class="topbar">
+
+        <div class="topbar-title">Робоче поле</div>
+
+        <div class="topbar-actions">
+
+          <button id="mobileRotateLeftBtn" type="button">↺</button>
+
+          <button id="mobileRotateRightBtn" type="button">↻</button>
+
+          <button id="mobileRenameFigureBtn" type="button">Назва</button>
+
+          <button id="mobileAddBtn" type="button">
+
+            <span>+ Фігурка</span>
+
+            <span id="mobileActiveColorDot" class="active-color-dot" aria-hidden="true"></span>
+
+          </button>
+
+          <button id="mobileDeleteBtn" type="button">Видалити</button>
+
+        </div>
+
+      </div>
+
+      <div id="viewport" class="viewport">
+
+        <div id="isoScene" class="iso-scene">
+
+          <div class="floor"></div>
+
+          <div id="fieldDirection" class="field-direction right">
+
+            <div class="fd-arrow"></div>
+
+            <div class="fd-label">М</div>
+
+          </div>
+
+          <div id="figuresLayer" class="figures-layer"></div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <template id="figureTemplate">
+
+    <div class="figure" data-id="">
+
+      <div class="figure-shadow"></div>
+
+      <div class="figure-body">
+
+        <div class="figure-face-arrow"></div>
+
+      </div>
+
+      <div class="figure-label">Фігура</div>
+
+    </div>
+
+  </template>
+
+  <input id="sceneFileInput" type="file" accept="application/json,.json" hidden />
+
+  <script src="app.js"></script>
+
+</body>
+
+</html>
